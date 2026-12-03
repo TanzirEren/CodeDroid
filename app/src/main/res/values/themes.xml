@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CodeDroid.T00" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#1B9E4B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D6EEDF</item>
+        <item name="colorOnPrimaryContainer">#09371A</item>
+        <item name="colorSecondaryContainer">#D6EEDF</item>
+        <item name="colorOnSecondaryContainer">#09371A</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T01" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#82CA9C</item>
+        <item name="colorOnPrimary">#072813</item>
+        <item name="colorPrimaryContainer">#0E4F26</item>
+        <item name="colorOnPrimaryContainer">#D1ECDB</item>
+        <item name="colorSecondaryContainer">#0E4F26</item>
+        <item name="colorOnSecondaryContainer">#D1ECDB</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T02" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#1976D2</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D6E6F7</item>
+        <item name="colorOnPrimaryContainer">#09294A</item>
+        <item name="colorSecondaryContainer">#D6E6F7</item>
+        <item name="colorOnSecondaryContainer">#09294A</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T03" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#80B4E6</item>
+        <item name="colorOnPrimary">#061E34</item>
+        <item name="colorPrimaryContainer">#0C3B69</item>
+        <item name="colorOnPrimaryContainer">#D1E4F6</item>
+        <item name="colorSecondaryContainer">#0C3B69</item>
+        <item name="colorOnSecondaryContainer">#D1E4F6</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T04" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#7E57C2</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E8E1F4</item>
+        <item name="colorOnPrimaryContainer">#2C1E44</item>
+        <item name="colorSecondaryContainer">#E8E1F4</item>
+        <item name="colorOnSecondaryContainer">#2C1E44</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T05" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#B8A3DD</item>
+        <item name="colorOnPrimary">#201630</item>
+        <item name="colorPrimaryContainer">#3F2C61</item>
+        <item name="colorOnPrimaryContainer">#E5DDF3</item>
+        <item name="colorSecondaryContainer">#3F2C61</item>
+        <item name="colorOnSecondaryContainer">#E5DDF3</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T06" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#D81B60</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#F8D6E2</item>
+        <item name="colorOnPrimaryContainer">#4C0922</item>
+        <item name="colorSecondaryContainer">#F8D6E2</item>
+        <item name="colorOnSecondaryContainer">#4C0922</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T07" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#EA82A8</item>
+        <item name="colorOnPrimary">#360718</item>
+        <item name="colorPrimaryContainer">#6C0E30</item>
+        <item name="colorOnPrimaryContainer">#F7D1DF</item>
+        <item name="colorSecondaryContainer">#6C0E30</item>
+        <item name="colorOnSecondaryContainer">#F7D1DF</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T08" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#F59E0B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FDEED3</item>
+        <item name="colorOnPrimaryContainer">#563704</item>
+        <item name="colorSecondaryContainer">#FDEED3</item>
+        <item name="colorOnSecondaryContainer">#563704</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T09" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FACA79</item>
+        <item name="colorOnPrimary">#3D2803</item>
+        <item name="colorPrimaryContainer">#7A4F06</item>
+        <item name="colorOnPrimaryContainer">#FDECCE</item>
+        <item name="colorSecondaryContainer">#7A4F06</item>
+        <item name="colorOnSecondaryContainer">#FDECCE</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T10" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#00897B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D1EAE7</item>
+        <item name="colorOnPrimaryContainer">#00302B</item>
+        <item name="colorSecondaryContainer">#D1EAE7</item>
+        <item name="colorOnSecondaryContainer">#00302B</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T11" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#73BEB6</item>
+        <item name="colorOnPrimary">#00221F</item>
+        <item name="colorPrimaryContainer">#00443E</item>
+        <item name="colorOnPrimaryContainer">#CCE7E5</item>
+        <item name="colorSecondaryContainer">#00443E</item>
+        <item name="colorOnSecondaryContainer">#CCE7E5</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T12" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#D32F2F</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#F7DADA</item>
+        <item name="colorOnPrimaryContainer">#4A1010</item>
+        <item name="colorSecondaryContainer">#F7DADA</item>
+        <item name="colorOnSecondaryContainer">#4A1010</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T13" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#E78D8D</item>
+        <item name="colorOnPrimary">#350C0C</item>
+        <item name="colorPrimaryContainer">#6A1818</item>
+        <item name="colorOnPrimaryContainer">#F6D5D5</item>
+        <item name="colorSecondaryContainer">#6A1818</item>
+        <item name="colorOnSecondaryContainer">#F6D5D5</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T14" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#3949AB</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DBDEF0</item>
+        <item name="colorOnPrimaryContainer">#141A3C</item>
+        <item name="colorSecondaryContainer">#DBDEF0</item>
+        <item name="colorOnSecondaryContainer">#141A3C</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T15" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#929BD1</item>
+        <item name="colorOnPrimary">#0E122B</item>
+        <item name="colorPrimaryContainer">#1C2456</item>
+        <item name="colorOnPrimaryContainer">#D7DBEE</item>
+        <item name="colorSecondaryContainer">#1C2456</item>
+        <item name="colorOnSecondaryContainer">#D7DBEE</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T16" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#7CB342</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E7F1DD</item>
+        <item name="colorOnPrimaryContainer">#2B3F17</item>
+        <item name="colorSecondaryContainer">#E7F1DD</item>
+        <item name="colorOnSecondaryContainer">#2B3F17</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T17" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#B7D597</item>
+        <item name="colorOnPrimary">#1F2D10</item>
+        <item name="colorPrimaryContainer">#3E5A21</item>
+        <item name="colorOnPrimaryContainer">#E5F0D9</item>
+        <item name="colorSecondaryContainer">#3E5A21</item>
+        <item name="colorOnSecondaryContainer">#E5F0D9</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.CodeDroid.T18" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#546E7A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E0E5E7</item>
+        <item name="colorOnPrimaryContainer">#1D262B</item>
+        <item name="colorSecondaryContainer">#E0E5E7</item>
+        <item name="colorOnSecondaryContainer">#1D262B</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CodeDroid.T19" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#A1AFB6</item>
+        <item name="colorOnPrimary">#151C1E</item>
+        <item name="colorPrimaryContainer">#2A373D</item>
+        <item name="colorOnPrimaryContainer">#DDE2E4</item>
+        <item name="colorSecondaryContainer">#2A373D</item>
+        <item name="colorOnSecondaryContainer">#DDE2E4</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
