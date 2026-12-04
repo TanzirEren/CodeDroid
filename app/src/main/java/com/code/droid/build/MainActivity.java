@@ -55,7 +55,18 @@ public class MainActivity extends AppCompatActivity implements ProjectAdapter.Li
         findViewById(R.id.btn_settings).setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
         ExtendedFloatingActionButton fab = findViewById(R.id.fab_new);
-        fab.setOnClickListener(v -> showNewProjectDialog());
+        fab.setOnClickListener(v -> {
+            if (EnvManager.isReady(this)) {
+                showNewProjectDialog();
+            } else {
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Build environment not installed")
+                        .setMessage("Real builds need the Linux build environment (about 1.5 GB). Set it up now?")
+                        .setNegativeButton("Skip", (d, w) -> showNewProjectDialog())
+                        .setPositiveButton("Set up", (d, w) -> startActivity(new Intent(this, SetupActivity.class)))
+                        .show();
+            }
+        });
     }
 
     @Override
