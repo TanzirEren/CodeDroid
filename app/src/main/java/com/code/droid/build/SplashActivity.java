@@ -13,6 +13,16 @@ public class SplashActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+        final android.content.Context app = getApplicationContext();
+        if (!BuildManager.get().isRunning()) {
+            AppDatabase.IO.execute(() -> {
+                try {
+                    ProcTools.killStaleProot(app);
+                    AppDatabase.get(app).projectDao().fixStale();
+                } catch (Exception ignored) {
+                }
+            });
+        }
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             startActivity(new Intent(this, MainActivity.class));
             finish();

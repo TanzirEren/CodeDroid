@@ -15,4 +15,14 @@
     <string name="back">Back</string>
     <string name="build_env">Build environment</string>
     <string name="env_title">Build environment</string>
+    <string name="share_log">Share log</string>
+    <string name="build_options">Build options</string>
+    <string name="memory_preset">Memory</string>
+    <string name="workers">Parallel workers</string>
+    <string name="offline_mode">Offline mode</string>
+    <string name="offline_mode_sub">Use only cached dependencies (--offline)</string>
+    <string name="wifi_warning">Wi-Fi warning</string>
+    <string name="wifi_warning_sub">Warn before a big download on mobile data</string>
+    <string name="repair_tools">Repair tools</string>
+    <string name="clear_cache">Clear Gradle cache</string>
 </resources>

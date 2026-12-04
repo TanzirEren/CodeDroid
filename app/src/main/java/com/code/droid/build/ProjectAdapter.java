@@ -45,8 +45,14 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.VH> {
     public void onBindViewHolder(@NonNull VH h, int position) {
         Project p = items.get(position);
         h.name.setText(p.name);
-        h.date.setText(fmt.format(new Date(p.createdAt)));
-        h.status.setText(p.status);
+        String info = fmt.format(new Date(p.createdAt));
+        if (p.lastBuildAt > 0) {
+            long sec = p.lastDurationMs / 1000;
+            info = "Built " + fmt.format(new Date(p.lastBuildAt))
+                    + String.format(Locale.US, " (%d:%02d)", sec / 60, sec % 60);
+        }
+        h.date.setText(info);
+        StatusChip.apply(h.status, p.status);
         h.itemView.setOnClickListener(v -> listener.onClick(p));
         h.itemView.setOnLongClickListener(v -> {
             listener.onLongClick(p);

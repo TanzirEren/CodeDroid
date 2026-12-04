@@ -32,6 +32,36 @@ public final class EnvManager {
     public static File tmp(Context c) { return new File(base(c), "tmp"); }
     public static File fakeProc(Context c) { return new File(base(c), "fake"); }
 
+    public static File gradleCache(Context c) { return new File(rootfs(c), "root/.gradle"); }
+
+    /** Total size of a folder, not following symlinks. */
+    public static long dirSize(File dir) {
+        final long[] total = {0};
+        try {
+            if (!dir.exists()) return 0;
+            Files.walkFileTree(dir.toPath(), new java.nio.file.SimpleFileVisitor<java.nio.file.Path>() {
+                @Override
+                public java.nio.file.FileVisitResult visitFile(java.nio.file.Path f,
+                        java.nio.file.attribute.BasicFileAttributes a) {
+                    total[0] += a.size();
+                    return java.nio.file.FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public java.nio.file.FileVisitResult visitFileFailed(java.nio.file.Path f, java.io.IOException e) {
+                    return java.nio.file.FileVisitResult.CONTINUE;
+                }
+            });
+        } catch (Exception ignored) {
+        }
+        return total[0];
+    }
+
+    public static String formatSize(long bytes) {
+        if (bytes >= 1073741824L) return String.format(java.util.Locale.US, "%.2f GB", bytes / 1073741824.0);
+        return String.format(java.util.Locale.US, "%.0f MB", bytes / 1048576.0);
+    }
+
     public static boolean isReady(Context c) { return new File(rootfs(c), "opt/.ready").exists(); }
     public static boolean isExtracted(Context c) { return new File(rootfs(c), ".extracted").exists(); }
 

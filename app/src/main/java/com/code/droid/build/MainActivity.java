@@ -143,6 +143,7 @@ public class MainActivity extends AppCompatActivity implements ProjectAdapter.Li
                 runOnUiThread(() -> {
                     Intent i = new Intent(this, BuildActivity.class);
                     i.putExtra(BuildActivity.EXTRA_ID, id);
+                    i.putExtra(BuildActivity.EXTRA_AUTO_START, EnvManager.isReady(this));
                     startActivity(i);
                 });
             } catch (Exception e) {
@@ -176,11 +177,16 @@ public class MainActivity extends AppCompatActivity implements ProjectAdapter.Li
                 .setMessage(p.name)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton("Delete", (dlg, w) -> AppDatabase.IO.execute(() -> {
+                    if (BuildManager.get().runningProjectId() == p.id) {
+                        runOnUiThread(() -> Toast.makeText(this, "Cancel the running build first", Toast.LENGTH_SHORT).show());
+                        return;
+                    }
                     try {
                         File zip = new File(p.zipPath);
                         File dir = zip.getParentFile();
-                        zip.delete();
-                        if (dir != null) dir.delete();
+                        if (dir != null) EnvManager.deleteRecursive(dir);
+                        WorkspaceManager.deleteWorkspace(this, p.id);
+                        EnvManager.deleteRecursive(new File(new File(getFilesDir(), "logs"), String.valueOf(p.id)));
                     } catch (Exception ignored) {
                     }
                     AppDatabase.get(this).projectDao().delete(p);

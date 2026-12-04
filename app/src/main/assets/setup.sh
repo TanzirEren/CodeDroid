@@ -13,7 +13,36 @@ dl() {
   done
   return 1
 }
+MODE="${1:-}"
 mkdir -p /opt "$SDK" /tmp
+
+# sdkmanager prints hundreds of progress-bar lines: drop them
+sdkm() {
+  { "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "$@" 2>&1 | tr '\r' '\n' | grep -v -E '^\[[=# ]*\][[:space:]]*[0-9]+%' ; } || true
+}
+
+# Overwrite x86 binaries of EVERY build-tools dir with the ARM64 ones
+patch_tools() {
+  local d f
+  [ -x /opt/aapt2/aapt2 ] || return 0
+  for d in "$SDK"/build-tools/*/; do
+    [ -d "$d" ] || continue
+    for f in aapt2 aapt aidl zipalign; do
+      if [ -f "/opt/aapt2/$f" ] && [ -f "$d$f" ] && ! cmp -s "/opt/aapt2/$f" "$d$f"; then
+        cp "/opt/aapt2/$f" "$d$f" && chmod 755 "$d$f"
+        echo "Patched $d$f"
+      fi
+    done
+  done
+}
+
+if [ "$MODE" = "repair" ]; then
+  P 3 "Repair mode"
+  if [ -x /opt/aapt2/aapt2 ] && ! /opt/aapt2/aapt2 version >/dev/null 2>&1; then
+    echo "aapt2 does not run: it will be downloaded again"
+    rm -rf /opt/aapt2
+  fi
+fi
 
 if [ ! -f /opt/.apt_done ]; then
   P 3 "Updating package lists"
@@ -42,12 +71,16 @@ if [ ! -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
 fi
 
 P 58 "Accepting Android SDK licenses"
-yes 2>/dev/null | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses > /tmp/lic.log 2>&1 || true
+yes 2>/dev/null | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses 2>&1 | tr '\r' '\n' | grep -v -E '^\[[=# ]*\][[:space:]]*[0-9]+%' > /tmp/lic.log || true
 tail -n 2 /tmp/lic.log
 
 if [ ! -d "$SDK/platforms/android-34" ] || [ ! -d "$SDK/build-tools/34.0.0" ]; then
   P 62 "Installing Android platform 34 and build-tools 34.0.0"
-  "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
+  sdkm "platforms;android-34" "build-tools;34.0.0"
+  if [ ! -d "$SDK/platforms/android-34" ] || [ ! -d "$SDK/build-tools/34.0.0" ]; then
+    echo "sdkmanager did not install platform 34 / build-tools 34.0.0"
+    exit 1
+  fi
 fi
 
 if [ ! -x /opt/aapt2/aapt2 ]; then
@@ -62,6 +95,8 @@ if [ ! -x /opt/aapt2/aapt2 ]; then
   done
   rm -rf /tmp/at /tmp/at.zip
 fi
+P 90 "Patching build-tools with ARM64 binaries"
+patch_tools
 echo "aapt2: $(/opt/aapt2/aapt2 version 2>&1 | head -n 1)"
 
 P 98 "Verifying Gradle"

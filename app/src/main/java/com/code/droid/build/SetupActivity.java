@@ -26,6 +26,7 @@ import java.util.Date;
 import java.util.Locale;
 
 public class SetupActivity extends AppCompatActivity implements EnvManager.Listener {
+    public static final String EXTRA_REPAIR = "repair";
     private TextView statusView, progressLabel, logView;
     private LinearProgressIndicator progress;
     private ScrollView scroll;
@@ -65,6 +66,23 @@ public class SetupActivity extends AppCompatActivity implements EnvManager.Liste
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton("Reset", (d, w) -> resetEnv())
                 .show());
+        refreshStatus();
+        if (getIntent().getBooleanExtra(EXTRA_REPAIR, false) && savedInstanceState == null) startRepair();
+    }
+
+    private void startRepair() {
+        if (worker != null && worker.isAlive()) return;
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        installer = new EnvInstaller(this, this);
+        worker = new Thread(() -> {
+            boolean ok = installer.repair();
+            ui.post(() -> {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                refreshStatus();
+                if (ok) Toast.makeText(this, "Repair finished", Toast.LENGTH_LONG).show();
+            });
+        }, "env-repair");
+        worker.start();
         refreshStatus();
     }
 

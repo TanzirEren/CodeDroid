@@ -306,8 +306,13 @@ public class EnvInstaller {
 
     // ---------- setup script ----------
     private void runSetupScript() throws Exception {
-        ProcessBuilder pb = ProotRunner.builder(ctx, "/root/codedroid-setup.sh");
+        runSetupScript("", 45);
+    }
+
+    private void runSetupScript(String arg, int base) throws Exception {
+        ProcessBuilder pb = ProotRunner.builder(ctx, "/root/codedroid-setup.sh" + (arg.isEmpty() ? "" : " " + arg));
         process = pb.start();
+        LogProcessor lp = new LogProcessor((text, level) -> l.log(text, level));
         try (BufferedReader r = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             while ((line = r.readLine()) != null) {
@@ -317,17 +322,71 @@ public class EnvInstaller {
                     try {
                         int p = Integer.parseInt(parts[1]);
                         String msg = parts.length > 2 ? parts[2] : "";
-                        l.progress(45 + p * 55 / 100, msg);
+                        l.progress(base + p * (100 - base) / 100, msg);
                         l.log(msg, ZipChecker.INFO);
                     } catch (NumberFormatException ignored) { }
                 } else {
-                    l.log(line, ZipChecker.INFO);
+                    lp.feed(line);
                 }
             }
+            lp.flush();
         }
         int code = process.waitFor();
         l.log("Setup script exit code: " + code, code == 0 ? ZipChecker.OK : ZipChecker.ERROR);
         if (code != 0) throw new IOException("Setup script failed (exit " + code + "). Copy the log and send it for help.");
+    }
+
+    private void installSetupScript() throws IOException {
+        File script = new File(EnvManager.rootfs(ctx), "root/codedroid-setup.sh");
+        makeParent(script);
+        try (InputStream in = ctx.getAssets().open("setup.sh"); OutputStream os = new FileOutputStream(script)) {
+            copy(in, os);
+        }
+        chmod(script, 0755);
+    }
+
+    /** Re-runs the idempotent setup in repair mode: fresh tools, ARM64 binaries everywhere, licenses. */
+    public boolean repair() {
+        try {
+            if (!EnvManager.isExtracted(ctx)) {
+                l.log("Build environment is not installed. Use Install first.", ZipChecker.ERROR);
+                return false;
+            }
+            if (BuildManager.get().isRunning()) {
+                l.log("A build is running. Wait or cancel it first.", ZipChecker.ERROR);
+                return false;
+            }
+            l.progress(1, "Repairing");
+            installProot();
+            writeFakeProc();
+            installSetupScript();
+            l.log("Repairing tools (ARM64 binaries, licenses, Gradle check)...", ZipChecker.INFO);
+            runSetupScript("repair", 5);
+            l.progress(100, "Repair finished");
+            l.log("Repair finished.", ZipChecker.OK);
+            return true;
+        } catch (Exception e) {
+            l.log("Error: " + e.getMessage(), ZipChecker.ERROR);
+            return false;
+        }
+    }
+
+    /** Accepts all Android SDK licenses inside the environment. */
+    public static boolean acceptLicenses(Context ctx, ZipChecker.Log log) {
+        try {
+            String cmd = "yes 2>/dev/null | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "
+                    + "--sdk_root=/opt/android-sdk --licenses 2>&1 | tail -n 3";
+            Process p = ProotRunner.builder(ctx, cmd).start();
+            LogProcessor lp = new LogProcessor(log::line);
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                String s;
+                while ((s = r.readLine()) != null) lp.feed(s);
+            }
+            lp.flush();
+            return p.waitFor() == 0;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static void copy(InputStream in, OutputStream os) throws IOException {

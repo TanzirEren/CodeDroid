@@ -12,6 +12,15 @@ public final class ProotRunner {
     private ProotRunner() {}
 
     public static ProcessBuilder builder(Context c, String bashCommand) {
+        return builder(c, bashCommand, null, null);
+    }
+
+    /**
+     * @param binds    extra bind mounts as "hostPath:guestPath" (may be null)
+     * @param guestEnv extra environment variables for the guest (may be null)
+     */
+    public static ProcessBuilder builder(Context c, String bashCommand, List<String> binds,
+                                         Map<String, String> guestEnv) {
         File proot = EnvManager.prootDir(c);
         File rootfs = EnvManager.rootfs(c);
         File fake = EnvManager.fakeProc(c);
@@ -38,6 +47,12 @@ public final class ProotRunner {
                 cmd.add(f.getPath() + ":/proc/" + n);
             }
         }
+        if (binds != null) {
+            for (String b : binds) {
+                cmd.add("-b");
+                cmd.add(b);
+            }
+        }
         cmd.add("-w");
         cmd.add("/root");
         cmd.add("/usr/bin/env");
@@ -50,7 +65,13 @@ public final class ProotRunner {
         cmd.add("JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64");
         cmd.add("ANDROID_HOME=/opt/android-sdk");
         cmd.add("ANDROID_SDK_ROOT=/opt/android-sdk");
-        cmd.add("PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/gradle/bin");
+        cmd.add("GRADLE_USER_HOME=/root/.gradle");
+        cmd.add("PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/gradle/bin:/opt/aapt2");
+        if (guestEnv != null) {
+            for (Map.Entry<String, String> e : guestEnv.entrySet()) {
+                cmd.add(e.getKey() + "=" + e.getValue());
+            }
+        }
         cmd.add("/bin/bash");
         cmd.add("-c");
         cmd.add(bashCommand);
